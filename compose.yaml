@@ -1,0 +1,41 @@
+services:
+  mongo:
+    image: mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=anass
+      - MONGO_INITDB_ROOT_PASSWORD=anass
+    volumes:
+      - mongodb_data:/data/db
+  valkey:
+    image: valkey/valkey:latest # Or bitnami/valkey:latest
+    container_name: my-valkey
+    ports:
+      - "6379:6379" # Map host port 6379 to container port 6379
+    volumes:
+      - valkey_data:/data # Mount a named volume for data persistence
+    restart: always # Ensure Valkey restarts if it crashes
+  redisinsight:
+    image: redislabs/redisinsight:latest
+    container_name: redis_insight
+    ports:
+      - "5540:5540" # You can choose a different port if 8001 is in use
+    volumes:
+      - redisinsight_data:/db # Persist Redis Insight data
+    depends_on:
+      - valkey
+  maildev:
+    image: maildev/maildev
+    environment:
+      - MAILDEV_INCOMING_USER=anass
+      - MAILDEV_INCOMING_PASS=anass
+    ports:
+      - "1080:1080" # web port
+      - "1025:1025" # SMTP port
+
+volumes:
+  valkey_data:
+  redisinsight_data:
+  mongodb_data:

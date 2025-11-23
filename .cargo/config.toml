@@ -1,0 +1,2 @@
+[env]
+RUST_LOG="api_gateway=debug,auth=trace,tower_http=trace,axum=trace,tower_governor=warn,lib_web=debug,mongodb::command=info,fred=trace,lettre=info"

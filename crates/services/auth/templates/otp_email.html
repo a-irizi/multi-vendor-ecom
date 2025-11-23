@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verify Your Account</title>
+    <style>
+      /* Reset styles for email clients */
+      body,
+      table,
+      td,
+      a {
+        -webkit-text-size-adjust: 100%;
+        -ms-text-size-adjust: 100%;
+      }
+      table,
+      td {
+        mso-table-lspace: 0pt;
+        mso-table-rspace: 0pt;
+      }
+      img {
+        -ms-interpolation-mode: bicubic;
+        border: 0;
+        height: auto;
+        line-height: 100%;
+        outline: none;
+        text-decoration: none;
+      }
+
+      /* Base styles */
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        background-color: #f5f5f5;
+      }
+
+      /* Container styles */
+      .email-container {
+        max-width: 600px;
+        margin: 0 auto;
+        background-color: #ffffff;
+      }
+
+      /* Header styles */
+      .header {
+        background-color: #1877f2;
+        padding: 40px 30px;
+        text-align: center;
+      }
+
+      .header h1 {
+        margin: 0;
+        color: #ffffff;
+        font-size: 26px;
+        font-weight: 600;
+        letter-spacing: -0.5px;
+      }
+
+      /* Content styles */
+      .content {
+        padding: 50px 40px;
+      }
+
+      .greeting {
+        font-size: 16px;
+        color: #1a1a1a;
+        margin: 0 0 24px 0;
+        line-height: 1.6;
+      }
+
+      .message {
+        font-size: 15px;
+        color: #4a4a4a;
+        margin: 0 0 24px 0;
+        line-height: 1.7;
+      }
+
+      /* OTP display styles */
+      .otp-container {
+        background-color: #fafafa;
+        border: 1px solid #e0e0e0;
+        border-radius: 4px;
+        padding: 40px 30px;
+        text-align: center;
+        margin: 40px 0;
+      }
+
+      .otp-label {
+        font-size: 12px;
+        color: #737373;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin: 0 0 16px 0;
+        font-weight: 600;
+      }
+
+      .otp-code {
+        font-size: 38px;
+        font-weight: 600;
+        color: #1a1a1a;
+        letter-spacing: 10px;
+        margin: 16px 0;
+        font-family: "Courier New", Courier, monospace;
+        padding: 0 10px;
+      }
+
+      .otp-expiry {
+        font-size: 13px;
+        color: #737373;
+        margin: 20px 0 0 0;
+        line-height: 1.5;
+      }
+
+      /* Information box */
+      .info-box {
+        background-color: #f0f6ff;
+        border-left: 3px solid #1877f2;
+        padding: 20px 24px;
+        margin: 36px 0;
+        border-radius: 2px;
+      }
+
+      .info-box p {
+        margin: 0;
+        font-size: 14px;
+        color: #4a4a4a;
+        line-height: 1.6;
+      }
+
+      .info-box strong {
+        color: #1a1a1a;
+        font-weight: 600;
+      }
+
+      /* Footer styles */
+      .footer {
+        background-color: #fafafa;
+        padding: 40px 40px;
+        text-align: center;
+        border-top: 1px solid #e0e0e0;
+      }
+
+      .footer p {
+        margin: 8px 0;
+        font-size: 13px;
+        color: #737373;
+        line-height: 1.6;
+      }
+
+      .footer a {
+        color: #1877f2;
+        text-decoration: none;
+      }
+
+      .footer-note {
+        margin-top: 24px;
+        padding-top: 24px;
+        border-top: 1px solid #e0e0e0;
+      }
+
+      /* Responsive styles */
+      @media only screen and (max-width: 600px) {
+        .content {
+          padding: 40px 24px;
+        }
+
+        .otp-container {
+          padding: 30px 20px;
+        }
+
+        .otp-code {
+          font-size: 32px;
+          letter-spacing: 8px;
+        }
+
+        .header h1 {
+          font-size: 22px;
+        }
+
+        .footer {
+          padding: 32px 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <table
+      role="presentation"
+      width="100%"
+      cellspacing="0"
+      cellpadding="0"
+      border="0"
+    >
+      <tr>
+        <td style="padding: 40px 20px">
+          <table
+            role="presentation"
+            class="email-container"
+            cellspacing="0"
+            cellpadding="0"
+            border="0"
+          >
+            <!-- Header -->
+            <tr>
+              <td class="header">
+                <h1>Account Verification</h1>
+              </td>
+            </tr>
+
+            <!-- Content -->
+            <tr>
+              <td class="content">
+                <p class="greeting">Dear {{name.as_ref()}},</p>
+
+                <p class="message">
+                  Thank you for registering with our platform. To complete your
+                  account setup and ensure the security of your information,
+                  please verify your email address using the verification code
+                  provided below.
+                </p>
+
+                <!-- OTP Display -->
+                <div class="otp-container">
+                  <p class="otp-label">Verification Code</p>
+                  <div class="otp-code">{{otp.expose_secret()}}</div>
+                  <p class="otp-expiry">
+                    This code will expire in
+                    {{crate::util::format_duration(*otp_expiration_sec)}}
+                  </p>
+                </div>
+
+                <p class="message">
+                  Please enter this code on the verification page to activate
+                  your account. If you did not initiate this registration,
+                  please disregard this email and no account will be created.
+                </p>
+
+                <!-- Information Box -->
+                <div class="info-box">
+                  <p>
+                    <strong>Security Notice:</strong> This verification code is
+                    confidential and intended solely for your use. Our support
+                    team will never request this code from you through email,
+                    phone, or any other communication channel. Please do not
+                    share it with anyone.
+                  </p>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Footer -->
+            <tr>
+              <td class="footer">
+                <p>
+                  Should you require assistance or have questions regarding your
+                  registration, please contact our support team.
+                </p>
+                <p style="margin-top: 12px">
+                  Email:
+                  <a href="mailto:support@yourcompany.com"
+                    >support@yourcompany.com</a
+                  >
+                </p>
+                <div class="footer-note">
+                  <p>© 2024 Your Company Name. All rights reserved.</p>
+                  <p style="margin-top: 4px">
+                    This is an automated message. Please do not reply to this
+                    email.
+                  </p>
+                </div>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
